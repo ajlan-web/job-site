@@ -1,0 +1,14 @@
+<%@ page pageEncoding="UTF-8" %>
+<nav class="topnav">
+  <div class="topnav-in">
+    <a class="logo" href="${pageContext.request.contextPath}/dashboard">Job<span>Site</span></a>
+    <div class="links">
+      <a class="${active == 'home' ? 'active' : ''}" href="${pageContext.request.contextPath}/dashboard"><svg class="ic" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><span class="t">${t['nav.home']}</span></a>
+      <a class="${active == 'feed' ? 'active' : ''}" href="${pageContext.request.contextPath}/feed"><svg class="ic" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg><span class="t">${t['nav.feed']}</span></a>
+      <a class="${active == 'post' ? 'active' : ''}" href="${pageContext.request.contextPath}/employer/post-job"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg><span class="t">${t['nav.post']}</span></a>
+      <a class="${active == 'jobs' ? 'active' : ''}" href="${pageContext.request.contextPath}/employer/jobs"><svg class="ic" viewBox="0 0 24 24"><path d="M16 20V4a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/><rect width="20" height="14" x="2" y="6" rx="2"/></svg><span class="t">${t['nav.myJobs']}</span></a>
+      <a class="${active == 'people' ? 'active' : ''}" href="${pageContext.request.contextPath}/people"><svg class="ic" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg><span class="t">${t['nav.people']}</span><c:if test="${requestCount > 0}"><i class="dot-badge">${requestCount}</i></c:if></a>
+    </div>
+<%@ include file="_nav_right.jspf" %>
+  </div>
+</nav>

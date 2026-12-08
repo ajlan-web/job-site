@@ -1,0 +1,38 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+  <c:when test="${empty tlist}">
+    <div class="empty">${t['feed.empty']}</div>
+  </c:when>
+  <c:otherwise>
+    <c:forEach var="th" items="${tlist}">
+      <div class="thought">
+        <a href="${pageContext.request.contextPath}/profile?id=${th.userId}"><ui:avatar uid="${th.userId}" ver="${th.authorPhotoVer}" initial="${th.initial}"/></a>
+        <div class="t-body">
+          <div class="t-head">
+            <a href="${pageContext.request.contextPath}/profile?id=${th.userId}"><b><c:out value="${th.authorName}"/></b></a>
+            <c:if test="${not empty th.authorUsername}"><span class="handle">@<c:out value="${th.authorUsername}"/></span></c:if>
+            <span class="badge ${th.authorRole == 'EMPLOYER' ? 'b-yellow' : 'b-blue'}">${th.authorRole == 'EMPLOYER' ? t['role.employer'] : t['role.student']}</span>
+            <span class="t-time">${th.timeLabel}</span>
+          </div>
+          <div class="t-text">${th.contentHtml}</div>
+          <div class="t-actions">
+            <form method="post" action="${pageContext.request.contextPath}/feed"><input type="hidden" name="_csrf" value="${csrf}">
+              <input type="hidden" name="action" value="like">
+              <input type="hidden" name="id" value="${th.id}">
+              <input type="hidden" name="back" value="<c:out value='${backPath}'/>">
+              <button type="submit" class="like-btn ${th.likedByMe ? 'liked' : ''}" aria-label="Like">${th.likedByMe ? '❤️' : '🤍'} <c:if test="${th.likesVisible || th.userId == sessionScope.user.id}">${th.likeCount}</c:if></button>
+            </form>
+            <c:if test="${th.userId == sessionScope.user.id}">
+              <form method="post" action="${pageContext.request.contextPath}/feed" onsubmit="return confirm('${t['feed.confirmDelete']}')"><input type="hidden" name="_csrf" value="${csrf}">
+                <input type="hidden" name="action" value="delete">
+                <input type="hidden" name="id" value="${th.id}">
+                <input type="hidden" name="back" value="<c:out value='${backPath}'/>">
+                <button type="submit" class="link-btn">${t['common.delete']}</button>
+              </form>
+            </c:if>
+          </div>
+        </div>
+      </div>
+    </c:forEach>
+  </c:otherwise>
+</c:choose>

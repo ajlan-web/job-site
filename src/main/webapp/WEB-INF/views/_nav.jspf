@@ -1,0 +1,5 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+  <c:when test="${sessionScope.user.employer}"><%@ include file="_sidebar_employer.jspf" %></c:when>
+  <c:otherwise><%@ include file="_sidebar_student.jspf" %></c:otherwise>
+</c:choose>

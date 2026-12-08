@@ -1,0 +1,35 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Needs request attributes: catalog (category -> skills) and selectedMap (skill -> true) --%>
+<input type="text" id="skillSearch" class="skill-search" placeholder="Search a skill (e.g. Java)" autocomplete="off">
+<div class="skill-picker">
+  <c:forEach var="cat" items="${catalog}">
+    <div class="skill-group">
+      <div class="skill-cat"><c:out value="${cat.key}"/></div>
+      <div class="pills">
+        <c:forEach var="s" items="${cat.value}">
+          <label class="pill"><input type="checkbox" name="skill" value="<c:out value='${s}'/>" ${selectedMap[s] ? 'checked' : ''}><span><c:out value="${s}"/></span></label>
+        </c:forEach>
+      </div>
+    </div>
+  </c:forEach>
+</div>
+<script>
+  (function () {
+    var box = document.getElementById('skillSearch');
+    if (!box) return;
+    box.addEventListener('input', function () {
+      var q = box.value.trim().toLowerCase();
+      document.querySelectorAll('.skill-group').forEach(function (g) {
+        var any = false;
+        g.querySelectorAll('.pill').forEach(function (p) {
+          var show = !q || p.textContent.toLowerCase().indexOf(q) !== -1;
+          p.style.display = show ? '' : 'none';
+          if (show) any = true;
+        });
+        g.style.display = any ? '' : 'none';
+      });
+    });
+    // pressing Enter in the search box must not submit the form
+    box.addEventListener('keydown', function (e) { if (e.key === 'Enter') e.preventDefault(); });
+  })();
+</script>

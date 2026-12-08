@@ -1,0 +1,11 @@
+<%@ page pageEncoding="UTF-8" %>
+<%-- Needs: fid (user id), fstatus (null / PENDING / ACCEPTED), backPath --%>
+<form method="post" action="${pageContext.request.contextPath}/people" class="inline"><input type="hidden" name="_csrf" value="${csrf}">
+  <input type="hidden" name="id" value="${fid}">
+  <input type="hidden" name="back" value="<c:out value='${backPath}'/>">
+  <c:choose>
+    <c:when test="${fstatus == 'ACCEPTED'}"><input type="hidden" name="action" value="unfollow"><button class="btn btn-gray btn-sm" type="submit">${t['follow.following']}</button></c:when>
+    <c:when test="${fstatus == 'PENDING'}"><input type="hidden" name="action" value="unfollow"><button class="btn btn-gray btn-sm" type="submit" title="${t['follow.cancelHint']}">${t['follow.requested']}</button></c:when>
+    <c:otherwise><input type="hidden" name="action" value="follow"><button class="btn btn-sm" type="submit">${t['follow.follow']}</button></c:otherwise>
+  </c:choose>
+</form>
